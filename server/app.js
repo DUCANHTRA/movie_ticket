@@ -1,0 +1,31 @@
+import express from 'express';
+import morgan from 'morgan';
+import authRoutes from './routes/auth.js';
+import movieRoutes from './routes/movie.js';
+import showtimeRoutes from './routes/showtime.js';
+import bookingRoutes from './routes/booking.js';
+import { notFound, errorHandler } from './middleware/errorMiddleware.js';
+
+const app = express();
+
+if (process.env.NODE_ENV === 'development') {
+  app.use(morgan('dev'));
+}
+
+app.use(express.json()); // To parse JSON bodies
+app.use(express.urlencoded({ extended: true })); // To parse URL-encoded bodies
+
+app.get('/', (req, res) => {
+  res.send('API is running...');
+});
+
+app.use('/api/auth', authRoutes);
+app.use('/api/movies', movieRoutes);
+app.use('/api/showtimes', showtimeRoutes);
+app.use('/api/bookings', bookingRoutes);
+
+// Error handling middleware
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;
