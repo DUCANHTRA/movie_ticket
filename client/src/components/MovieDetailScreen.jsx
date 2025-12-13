@@ -1,12 +1,12 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { useMovie } from '../hooks/useMovie';
+import { useMovies } from '../hooks/useMovie';
 import { useShowtimesByMovie } from '../hooks/useShowtime';
 
 const MovieDetailScreen = () => {
   const { id: movieId } = useParams();
 
-  const { data: movie, isLoading: loadingMovie, isError: errorMovie } = useMovie(movieId);
+  const { data: movie, isLoading: loadingMovie, isError: errorMovie } = useMovies(movieId);
   const { data: showtimes, isLoading: loadingShowtimes, isError: errorShowtimes } = useShowtimesByMovie(movieId);
 
   if (loadingMovie || loadingShowtimes) {

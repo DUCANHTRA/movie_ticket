@@ -9,6 +9,7 @@ import MovieDetailScreen from './components/MovieDetailScreen';
 import SeatSelectionScreen from './components/SeatSelectionScreen';
 import BookingConfirmationScreen from './components/BookingConfirmationScreen';
 import UserBookingsScreen from './components/UserBookingsScreen';
+import HomeScreen from './components/HomeScreen';
 
 function App() {
   const setUser = useAppStore((state) => state.setUser);
