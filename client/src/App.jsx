@@ -23,9 +23,10 @@ function App() {
 
   return (
     <Router>
-      <Header />
-      <main className="py-3">
-        <Routes>
+      <div className="flex flex-col min-h-screen">
+        <Header />
+        <main className="flex-grow container mx-auto px-4 py-8">
+          <Routes>
           <Route path="/" element={<HomeScreen />} exact />
           <Route path="/login" element={<LoginScreen />} />
           <Route path="/register" element={<RegisterScreen />} />
@@ -34,10 +35,10 @@ function App() {
           <Route path="/confirm-booking/:id" element={<BookingConfirmationScreen />} />
           <Route path="/my-bookings" element={<UserBookingsScreen />} />
           {/* Admin routes can be added here with conditional rendering */}
-        </Routes>
-      </main>
-    </Router>
-  );
+                  </Routes>
+                </main>
+              </div>
+            </Router>  );
 }
 
 export default App;

@@ -13,24 +13,24 @@ const Header = () => {
   };
 
   return (
-    <header className="bg-gray-800 text-white p-4">
+    <header className="bg-gray-800/80 backdrop-blur-sm text-white p-4 sticky top-0 z-50">
       <nav className="container mx-auto flex justify-between items-center">
-        <Link to="/" className="text-xl font-bold">
+        <Link to="/" className="text-2xl font-bold text-white hover:text-blue-400 transition-colors">
           MovieBooking
         </Link>
         <div>
           {user ? (
-            <>
-              <span className="mr-4">Welcome, {user.name}</span>
-              <button onClick={logoutHandler} className="bg-red-600 px-3 py-1 rounded">
+            <div className="flex items-center space-x-4">
+              <span className="font-medium">Welcome, {user.name}</span>
+              <button onClick={logoutHandler} className="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg font-semibold transition-colors">
                 Logout
               </button>
-            </>
+            </div>
           ) : (
-            <>
-              <Link to="/login" className="mr-4">Login</Link>
-              <Link to="/register">Register</Link>
-            </>
+            <div className="space-x-4">
+              <Link to="/login" className="px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors">Login</Link>
+              <Link to="/register" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-semibold transition-colors">Register</Link>
+            </div>
           )}
         </div>
       </nav>
