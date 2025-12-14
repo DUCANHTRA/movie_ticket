@@ -1,4 +1,4 @@
-const API_URL = '/api/bookings';
+const API_URL = `${import.meta.env.VITE_API_URL}/api/bookings`;
 
 const createBooking = async (bookingData, token) => {
   const response = await fetch(API_URL, {

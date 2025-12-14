@@ -1,4 +1,4 @@
-const ADMIN_API_URL = '/api/admin';
+const ADMIN_API_URL = `${import.meta.env.VITE_API_URL}/api/admin`;
 
 // Movies API Calls
 const getAdminMoviesApi = async (token) => {
