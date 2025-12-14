@@ -1,43 +1,50 @@
-import React from 'react';
-import { Outlet, Link, useLocation } from 'react-router-dom';
+import React, { useState } from 'react';
+import AdminMovieList from './AdminMovieList';
+import AdminShowtimeList from './AdminShowtimeList';
+import AdminBookingList from './AdminBookingList';
 
 const AdminDashboardScreen = () => {
-  const location = useLocation();
+  const [activeTab, setActiveTab] = useState('Movies');
 
-  const navItems = [
-    { name: 'Movies', path: '/admin/movies' },
-    { name: 'Showtimes', path: '/admin/showtimes' },
-    { name: 'Bookings', path: '/admin/bookings' },
-  ];
+  const navItems = ['Movies', 'Showtimes', 'Bookings'];
+
+  const renderContent = () => {
+    switch (activeTab) {
+      case 'Movies':
+        return <AdminMovieList />;
+      case 'Showtimes':
+        return <AdminShowtimeList />;
+      case 'Bookings':
+        return <AdminBookingList />;
+      default:
+        return <AdminMovieList />;
+    }
+  };
 
   return (
-    <div className="flex h-screen bg-gray-900 text-white">
-      {/* Sidebar */}
-      <aside className="w-64 bg-gray-800 p-6 shadow-lg">
-        <h2 className="text-3xl font-bold mb-8 text-blue-400">Admin Panel</h2>
-        <nav>
-          <ul>
-            {navItems.map((item) => (
-              <li key={item.path} className="mb-4">
-                <Link
-                  to={item.path}
-                  className={`block py-2 px-4 rounded-lg transition-colors duration-200 ${
-                    location.pathname === item.path
-                      ? 'bg-blue-600 text-white'
-                      : 'hover:bg-gray-700 text-gray-300'
-                  }`}
-                >
-                  {item.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+    <div className="bg-gray-900 text-white min-h-screen p-8">
+      <h1 className="text-3xl font-bold mb-6 text-blue-400">Admin Dashboard</h1>
+      
+      <div className="border-b border-gray-700">
+        <nav className="-mb-px flex space-x-8" aria-label="Tabs">
+          {navItems.map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors duration-200 focus:outline-none ${
+                activeTab === tab
+                  ? 'border-blue-500 text-blue-400'
+                  : 'border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500'
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
         </nav>
-      </aside>
+      </div>
 
-      {/* Main Content */}
-      <main className="flex-1 p-8 overflow-y-auto">
-        <Outlet />
+      <main className="mt-8">
+        {renderContent()}
       </main>
     </div>
   );
