@@ -26,13 +26,13 @@ const AdminShowtimeForm = ({ showtime, movies, onClose }) => {
       setTheater('');
       setRoomNumber('');
       setStartTime('');
-      setSeatLayout('[
-  [0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0],
-  [0, 0, 0, 0, 0, 0, 0, 0]
-]'); // Default 5x8 empty layout
+      setSeatLayout(`[
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0],
+        [0, 0, 0, 0, 0, 0, 0, 0]
+      ]`); // Default 5x8 empty layout
     }
   }, [showtime]);
 
