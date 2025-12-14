@@ -5,6 +5,7 @@ import authRoutes from './routes/auth.js';
 import movieRoutes from './routes/movie.js';
 import showtimeRoutes from './routes/showtime.js';
 import bookingRoutes from './routes/booking.js';
+import adminRoutes from './routes/adminRoutes.js'; // Import admin routes
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 
 const app = express();
@@ -24,6 +25,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/movies', movieRoutes);
 app.use('/api/showtimes', showtimeRoutes);
 app.use('/api/bookings', bookingRoutes);
+app.use('/api/admin', adminRoutes); // Use admin routes
 
 app.get('/', (req, res) => {
   res.send('API is running...');

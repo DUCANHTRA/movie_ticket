@@ -10,6 +10,12 @@ import SeatSelectionScreen from './components/SeatSelectionScreen';
 import BookingConfirmationScreen from './components/BookingConfirmationScreen';
 import UserBookingsScreen from './components/UserBookingsScreen';
 import HomeScreen from './components/HomeScreen';
+import AdminRoute from './components/AdminRoute';
+import AdminDashboardScreen from './components/admin/AdminDashboardScreen';
+import AdminMovieList from './components/admin/AdminMovieList';
+import AdminShowtimeList from './components/admin/AdminShowtimeList';
+import AdminBookingList from './components/admin/AdminBookingList';
+
 
 function App() {
   const setUser = useAppStore((state) => state.setUser);
@@ -34,11 +40,19 @@ function App() {
           <Route path="/book/:id" element={<SeatSelectionScreen />} />
           <Route path="/confirm-booking/:id" element={<BookingConfirmationScreen />} />
           <Route path="/my-bookings" element={<UserBookingsScreen />} />
-          {/* Admin routes can be added here with conditional rendering */}
-                  </Routes>
-                </main>
-              </div>
-            </Router>  );
+
+          {/* Admin Routes */}
+          <Route path="/admin" element={<AdminRoute />}>
+            <Route index element={<AdminDashboardScreen />} />
+            <Route path="movies" element={<AdminMovieList />} />
+            <Route path="showtimes" element={<AdminShowtimeList />} />
+            <Route path="bookings" element={<AdminBookingList />} />
+          </Route>
+          </Routes>
+        </main>
+      </div>
+    </Router>
+  );
 }
 
 export default App;
