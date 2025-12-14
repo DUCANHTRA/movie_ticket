@@ -1,10 +1,19 @@
+
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { getMovies, addMovie } from '../api/movieApi';
+import { getMovies, getMovieById, addMovie } from '../api/movieApi';
 
 export const useMovies = () => {
   return useQuery({
     queryKey: ['movies'],
     queryFn: getMovies,
+  });
+};
+
+export const useMovieById = (movieId) => {
+  return useQuery({
+    queryKey: ['movie', movieId],
+    queryFn: () => getMovieById(movieId),
+    enabled: !!movieId,
   });
 };
 

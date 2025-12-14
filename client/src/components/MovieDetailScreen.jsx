@@ -1,12 +1,12 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { useMovies } from '../hooks/useMovie';
+import { useMovieById } from '../hooks/useMovie';
 import { useShowtimesByMovie } from '../hooks/useShowtime';
 
 const MovieDetailScreen = () => {
   const { id: movieId } = useParams();
 
-  const { data: movie, isLoading: loadingMovie, isError: errorMovie } = useMovies(movieId);
+  const { data: movie, isLoading: loadingMovie, isError: errorMovie } = useMovieById(movieId);
   const { data: showtimes, isLoading: loadingShowtimes, isError: errorShowtimes } = useShowtimesByMovie(movieId);
 
   if (loadingMovie || loadingShowtimes) {
@@ -28,7 +28,15 @@ const MovieDetailScreen = () => {
       </Link>
       {movie && (
         <div className="bg-gray-800 rounded-2xl shadow-xl overflow-hidden md:flex">
-          <img src={movie.posterUrl} alt={movie.title} className="w-full md:w-1/3 object-cover" />
+          <img
+            src={
+              movie.posterUrl && !movie.posterUrl.includes('example.com')
+                ? movie.posterUrl
+                : 'https://via.placeholder.com/300x450?text=No+Image+Available'
+            }
+            alt={movie.title}
+            className="w-full md:w-1/3 object-cover"
+          />
           <div className="p-8 md:p-10 md:w-2/3">
             <h1 className="text-4xl lg:text-5xl font-extrabold mb-3">{movie.title}</h1>
             <div className="flex items-center space-x-4 text-gray-400 mb-6">

@@ -8,6 +8,14 @@ const getMovies = async () => {
   return response.json();
 };
 
+const getMovieById = async (movieId) => {
+  const response = await fetch(`${API_URL}/${movieId}`);
+  if (!response.ok) {
+    throw new Error('Failed to fetch movie');
+  }
+  return response.json();
+};
+
 const addMovie = async (movieData, token) => {
   const response = await fetch(API_URL, {
     method: 'POST',
@@ -26,4 +34,4 @@ const addMovie = async (movieData, token) => {
   return response.json();
 };
 
-export { getMovies, addMovie };
+export { getMovies, getMovieById, addMovie };

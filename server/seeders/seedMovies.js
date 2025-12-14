@@ -24,14 +24,15 @@ const seedMovies = async () => {
     const movies = [
       {
         title: 'Inception',
-        posterUrl: 'https://example.com/inception.jpg',
+        posterUrl: 'https://www.impawards.com/2010/posters/inception_xlg.jpg',
         duration: 148,
         rating: 'PG-13',
         description: 'A mind-bending thriller about dreams within dreams.',
       },
       {
         title: 'Interstellar',
-        posterUrl: 'https://example.com/interstellar.jpg',
+        posterUrl:
+          'https://www.impawards.com/2014/posters/interstellar_ver9_xlg.jpg',
         duration: 169,
         rating: 'PG-13',
         description: 'A journey beyond the stars to save humanity.',

@@ -22,6 +22,7 @@ const Header = () => {
           {user ? (
             <div className="flex items-center space-x-4">
               <span className="font-medium">Welcome, {user.name}</span>
+              <Link to="/my-bookings" className="px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors">My Bookings</Link>
               <button onClick={logoutHandler} className="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg font-semibold transition-colors">
                 Logout
               </button>

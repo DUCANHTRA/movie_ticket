@@ -15,6 +15,25 @@ const getMovies = async (req, res) => {
   }
 };
 
+// @desc    Fetch single movie
+// @route   GET /api/movies/:id
+// @access  Public
+const getMovieById = async (req, res) => {
+  try {
+    await connectDB();
+    const movie = await Movie.findById(req.params.id);
+
+    if (movie) {
+      return res.json(movie);
+    }
+
+    return res.status(404).json({ message: 'Movie not found' });
+  } catch (error) {
+    console.error('Get movie by ID error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+};
+
 // @desc    Add a new movie
 // @route   POST /api/movies
 // @access  Private/Admin
@@ -50,4 +69,4 @@ const addMovie = async (req, res) => {
   }
 };
 
-export { getMovies, addMovie };
+export { getMovies, getMovieById, addMovie };
