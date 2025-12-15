@@ -14,8 +14,10 @@ This is a full-stack online movie ticket booking system with a React frontend an
 - User Booking History
 
 ### Admin Features:
-- Add/Update Movies (Backend only, no frontend admin UI yet)
-- Add/Update Showtimes (Backend only, no frontend admin UI yet)
+- Admin Dashboard
+- Add/Update Movies
+- Add/Update Showtimes
+- View and Manage Bookings
 
 ## Technical Stack
 
@@ -38,14 +40,15 @@ This is a full-stack online movie ticket booking system with a React frontend an
 ## Project Structure
 
 ```
-fullstack-template/
-├─ backend/
+a10-movie_ticket/
+├─ server/
 │  ├─ config/
 │  │  └─ db.js                 # MongoDB connection
 │  ├─ controllers/             
+│  │  ├─ adminController.js
 │  │  ├─ authController.js
 │  │  ├─ movieController.js
-│  │  └─ showtimeController.js
+│  │  ├─ showtimeController.js
 │  │  └─ bookingController.js
 │  ├─ models/
 │  │  ├─ User.js
@@ -53,12 +56,18 @@ fullstack-template/
 │  │  ├─ Showtime.js
 │  │  └─ Booking.js
 │  ├─ routes/
+│  │  ├─ adminRoutes.js
 │  │  ├─ auth.js
 │  │  ├─ movie.js
 │  │  ├─ showtime.js
 │  │  └─ booking.js
 │  ├─ seeders/
-│  │  └─ userSeeder.js
+│  │  ├─ seed.js
+│  │  ├─ seed2.js
+│  │  ├─ seedBookings.js
+│  │  ├─ seedMovies.js
+│  │  ├─ seedShowtimes.js
+│  │  └─ seedUsers.js
 │  ├─ middleware/
 │  │  ├─ auth.js               # JWT protect middleware
 │  │  └─ errorMiddleware.js    # Error handling middleware
@@ -72,11 +81,13 @@ fullstack-template/
 │  │  └─ ...
 │  ├─ src/
 │  │  ├─ api/
+│  │  │  ├─ adminApi.js
 │  │  │  ├─ authApi.js
 │  │  │  ├─ movieApi.js
 │  │  │  ├─ showtimeApi.js
 │  │  │  └─ bookingApi.js
 │  │  ├─ components/
+│  │  │  ├─ AdminRoute.jsx
 │  │  │  ├─ Header.jsx
 │  │  │  ├─ HomeScreen.jsx
 │  │  │  ├─ LoginScreen.jsx
@@ -84,18 +95,32 @@ fullstack-template/
 │  │  │  ├─ MovieDetailScreen.jsx
 │  │  │  ├─ SeatSelectionScreen.jsx
 │  │  │  ├─ BookingConfirmationScreen.jsx
-│  │  │  └─ UserBookingsScreen.jsx
+│  │  │  ├─ UserBookingsScreen.jsx
+│  │  │  └─ admin/
+│  │  │    ├─ AdminBookingList.jsx
+│  │  │    ├─ AdminDashboardScreen.jsx
+│  │  │    ├─ AdminMovieForm.jsx
+│  │  │    ├─ AdminMovieList.jsx
+│  │  │    ├─ AdminShowtimeForm.jsx
+│  │  │    └─ AdminShowtimeList.jsx
 │  │  ├─ hooks/
 │  │  │  ├─ useAuth.js
+│  │  │  ├─ useBooking.js
 │  │  │  ├─ useMovie.js
 │  │  │  ├─ useShowtime.js
-│  │  │  └─ useBooking.js
+│  │  │  └─ admin/
+│  │  │    ├─ useAdminBookings.js
+│  │  │    ├─ useAdminMovies.js
+│  │  │    └─ useAdminShowtimes.js
 │  │  ├─ store/
 │  │  │  └─ store.js             # Zustand store
 │  │  ├─ App.jsx
 │  │  ├─ main.jsx
 │  │  └─ index.css
 │  └─ ... (other frontend config)
+├─ requirements/
+├─ .qodo/
+├─ vercel.json
 ├─ .env                          # environment variables
 └─ README.md
 ```
@@ -157,5 +182,5 @@ For a cloud-hosted MongoDB, you can use MongoDB Atlas.
 
 ## Important Note
 
-This project is an MVP. Some features like advanced admin dashboards, real payment integration, and real-time seat updates are planned for future enhancements.
+This project is an MVP. Some features like real payment integration, and real-time seat updates are planned for future enhancements.
 Make sure to replace placeholder comments with actual logic and implement proper error handling and UI feedback in a production environment.
