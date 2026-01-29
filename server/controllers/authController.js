@@ -20,6 +20,9 @@ const loginUser = async (req, res) => {
         isAdmin: user.isAdmin,
         token: generateToken(user._id),
       });
+
+      //Return login message!!
+
     }
 
     return res.status(401).json({ message: 'Invalid email or password' });

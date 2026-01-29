@@ -36,7 +36,7 @@ const BookingConfirmationScreen = () => {
     return <div className="container mx-auto p-4 text-center">Showtime not found.</div>;
   }
 
-  const totalPrice = selectedSeats.length * 10; // Assuming $10 per seat
+  const totalPrice = selectedSeats.length * 10;
 
   const handleConfirmBooking = () => {
     if (user && selectedSeats.length > 0) {

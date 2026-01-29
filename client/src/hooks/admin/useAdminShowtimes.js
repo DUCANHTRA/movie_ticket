@@ -15,7 +15,7 @@ export const useCreateShowtime = () => {
     mutationFn: ({ showtimeData, token }) => createShowtimeApi(showtimeData, token),
     onSuccess: () => {
       queryClient.invalidateQueries(['adminShowtimes']);
-      queryClient.invalidateQueries(['showtimes']); // Invalidate public showtimes as well
+      queryClient.invalidateQueries(['showtimes']); 
     },
   });
 };
@@ -26,7 +26,7 @@ export const useUpdateShowtime = () => {
     mutationFn: ({ showtimeId, showtimeData, token }) => updateShowtimeApi(showtimeId, showtimeData, token),
     onSuccess: () => {
       queryClient.invalidateQueries(['adminShowtimes']);
-      queryClient.invalidateQueries(['showtimes']); // Invalidate public showtimes as well
+      queryClient.invalidateQueries(['showtimes']); 
     },
   });
 };
@@ -37,11 +37,11 @@ export const useDeleteShowtime = () => {
     mutationFn: ({ showtimeId, token }) => deleteShowtimeApi(showtimeId, token),
     onSuccess: () => {
       queryClient.invalidateQueries(['adminShowtimes']);
-      queryClient.invalidateQueries(['showtimes']); // Invalidate public showtimes as well
+      queryClient.invalidateQueries(['showtimes']);
     },
     onError: (error) => {
       console.error("Error deleting showtime:", error);
-      // Optionally, show a toast notification or other UI feedback
+ 
     }
   });
 };

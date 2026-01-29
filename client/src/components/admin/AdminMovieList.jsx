@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useGetAdminMovies, useDeleteMovie } from '../../hooks/admin/useAdminMovies';
 import useAppStore from '../../store/store';
-import AdminMovieForm from './AdminMovieForm'; // Assuming you will create this component
+import AdminMovieForm from './AdminMovieForm';
 
 const AdminMovieList = () => {
   const user = useAppStore((state) => state.user);

@@ -18,6 +18,6 @@ export const useUserBookings = (token) => {
   return useQuery({
     queryKey: ['userBookings', token],
     queryFn: () => getUserBookings(token),
-    enabled: !!token, // Only fetch if token is available
+    enabled: !!token,
   });
 };

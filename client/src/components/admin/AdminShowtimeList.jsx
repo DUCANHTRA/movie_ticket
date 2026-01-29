@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useGetAdminShowtimes, useDeleteShowtime } from '../../hooks/admin/useAdminShowtimes';
-import { useGetAdminMovies } from '../../hooks/admin/useAdminMovies'; // To get movie titles for display/selection
+import { useGetAdminMovies } from '../../hooks/admin/useAdminMovies'; 
 import useAppStore from '../../store/store';
-import AdminShowtimeForm from './AdminShowtimeForm'; // Assuming you will create this component
+import AdminShowtimeForm from './AdminShowtimeForm';
 
 const AdminShowtimeList = () => {
   const user = useAppStore((state) => state.user);
@@ -48,7 +48,7 @@ const AdminShowtimeList = () => {
       {showForm && (
         <AdminShowtimeForm
           showtime={editingShowtime}
-          movies={movies} // Pass movies for dropdown selection
+          movies={movies} 
           onClose={() => {
             setShowForm(false);
             setEditingShowtime(null);

@@ -28,7 +28,6 @@ const SeatSelectionScreen = () => {
 
   const handleSeatClick = (row, col, isBooked) => {
     if (isBooked) {
-      // Cannot select already booked seats
       return;
     }
 
@@ -55,11 +54,11 @@ const SeatSelectionScreen = () => {
 
     let seatClass = 'w-10 h-10 flex items-center justify-center m-1 rounded-md text-xs font-semibold';
     if (isBooked) {
-      seatClass += ' bg-gray-600 text-gray-400 cursor-not-allowed'; // Booked
+      seatClass += ' bg-gray-600 text-gray-400 cursor-not-allowed';
     } else if (isSelected) {
-      seatClass += ' bg-blue-500 text-white ring-2 ring-blue-300 cursor-pointer'; // Selected
+      seatClass += ' bg-blue-500 text-white ring-2 ring-blue-300 cursor-pointer'; 
     } else {
-      seatClass += ' bg-gray-200 text-gray-800 hover:bg-green-400 cursor-pointer'; // Available
+      seatClass += ' bg-gray-200 text-gray-800 hover:bg-green-400 cursor-pointer'; 
     }
 
     return (
@@ -69,7 +68,7 @@ const SeatSelectionScreen = () => {
         onClick={() => handleSeatClick(row, col, isBooked)}
         title={`Seat ${seatName}`}
       >
-        {/* Only show seat name on larger seats if needed, or keep it simple */}
+        { }
       </div>
     );
   };

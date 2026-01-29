@@ -38,7 +38,7 @@ export const useDeleteMovie = () => {
     },
     onError: (error) => {
       console.error("Error deleting movie:", error);
-      // Optionally, show a toast notification or other UI feedback
+
     }
   });
 };

@@ -76,7 +76,8 @@ const createBooking = async (req, res) => {
 const getUserBookings = async (req, res) => {
   try {
     await connectDB();
-    const bookings = await Booking.find({ userId: req.user._id }).populate({
+    const bookings = await Booking.find({ userId: req.user._id })
+    .populate({
       path: 'showtimeId',
       select: 'startTime theater roomNumber movieId seatLayout',
       populate: {

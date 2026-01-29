@@ -1,6 +1,6 @@
 const ADMIN_API_URL = `${import.meta.env.VITE_API_URL}/api/admin`;
 
-// Movies API Calls
+
 const getAdminMoviesApi = async (token) => {
   const response = await fetch(`${ADMIN_API_URL}/movies`, {
     method: 'GET',
@@ -61,7 +61,7 @@ const deleteMovieApi = async (movieId, token) => {
   return response.json();
 };
 
-// Showtimes API Calls
+
 const getAdminShowtimesApi = async (token) => {
   const response = await fetch(`${ADMIN_API_URL}/showtimes`, {
     method: 'GET',
@@ -122,7 +122,7 @@ const deleteShowtimeApi = async (showtimeId, token) => {
   return response.json();
 };
 
-// Bookings API Calls
+
 const getAdminBookingsApi = async (token) => {
   const response = await fetch(`${ADMIN_API_URL}/bookings`, {
     method: 'GET',

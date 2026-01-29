@@ -13,12 +13,12 @@ const AdminShowtimeForm = ({ showtime, movies, onClose }) => {
   const [startTime, setStartTime] = useState('');
   const [message, setMessage] = useState('');
 
-  // Seat layout state
+
   const [seatLayout, setSeatLayout] = useState([]);
   const [numRows, setNumRows] = useState(5);
   const [numCols, setNumCols] = useState(8);
 
-  // Helper to initialize a new empty seat layout
+
   const createEmptySeatLayout = useCallback((rows, cols) => {
     return Array.from({ length: rows }, () => Array.from({ length: cols }, () => 0));
   }, []);
@@ -37,7 +37,7 @@ const AdminShowtimeForm = ({ showtime, movies, onClose }) => {
       setTheater('');
       setRoomNumber('');
       setStartTime('');
-      setSeatLayout(createEmptySeatLayout(5, 8)); // Default 5x8
+      setSeatLayout(createEmptySeatLayout(5, 8)); 
       setNumRows(5);
       setNumCols(8);
     }
@@ -47,7 +47,7 @@ const AdminShowtimeForm = ({ showtime, movies, onClose }) => {
     const newLayout = seatLayout.map((row, rIdx) =>
       row.map((seat, cIdx) => {
         if (rIdx === rowIndex && cIdx === colIndex) {
-          return seat === 0 ? 1 : 0; // Toggle between available (0) and booked (1)
+          return seat === 0 ? 1 : 0;
         }
         return seat;
       })
@@ -158,7 +158,7 @@ const AdminShowtimeForm = ({ showtime, movies, onClose }) => {
             />
           </div>
 
-          {/* Seat Layout Editor */}
+
           <div className="space-y-2">
             <h4 className="text-lg font-medium text-gray-300">Configure Seat Layout</h4>
             <div className="flex space-x-4 mb-4">
@@ -208,7 +208,7 @@ const AdminShowtimeForm = ({ showtime, movies, onClose }) => {
                         onClick={() => handleSeatClick(rowIndex, colIndex)}
                         title={`Seat ${String.fromCharCode(65 + rowIndex)}${colIndex + 1}`}
                       >
-                        {/* {String.fromCharCode(65 + rowIndex)}{colIndex + 1} */}
+
                       </div>
                     ))}
                   </div>

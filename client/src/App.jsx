@@ -41,7 +41,6 @@ function App() {
           <Route path="/confirm-booking/:id" element={<BookingConfirmationScreen />} />
           <Route path="/my-bookings" element={<UserBookingsScreen />} />
 
-          {/* Admin Routes */}
           <Route path="/admin" element={<AdminRoute />}>
             <Route index element={<AdminDashboardScreen />} />
             <Route path="movies" element={<AdminMovieList />} />

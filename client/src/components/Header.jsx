@@ -9,7 +9,7 @@ const Header = () => {
   const logoutHandler = () => {
     localStorage.removeItem('userInfo');
     setUser(null);
-    // Optionally redirect to login page
+
   };
 
   return (

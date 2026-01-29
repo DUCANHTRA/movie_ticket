@@ -18,11 +18,6 @@ if (!DB_NAME) {
   );
 }
 
-/**
- * Global is used here to maintain a cached connection across hot reloads
- * in development. This prevents connections from growing exponentially
- * during API Route usage in serverless environments like Vercel.
- */
 let cached = global.mongoose;
 
 if (!cached) {
@@ -37,11 +32,11 @@ async function connectDB() {
   if (!cached.promise) {
     const opts = {
       bufferCommands: false,
-      serverSelectionTimeoutMS: 10000, // Keep trying to send operations for 10 seconds
+      serverSelectionTimeoutMS: 10000, 
     };
 
     cached.promise = mongoose.connect(MONGO_URI, {
-      // ✅ Forces correct DB name from .env
+
       dbName: DB_NAME,
       bufferCommands: false,
       serverSelectionTimeoutMS: 10000,
